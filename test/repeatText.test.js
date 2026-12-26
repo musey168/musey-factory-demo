@@ -28,3 +28,12 @@ test("throws a RangeError for non-integer times", () => {
   assert.throws(() => repeatText("a", NaN), RangeError);
   assert.throws(() => repeatText("a", Infinity), RangeError);
 });
+
+test("throws a RangeError when the result would exceed 10000 characters", () => {
+  assert.throws(() => repeatText("a", 5001, "-"), RangeError);
+  assert.throws(() => repeatText("a", 1_000_000_000), RangeError);
+});
+
+test("allows a result of exactly 10000 characters", () => {
+  assert.equal(repeatText("a", 10000, "").length, 10000);
+});
